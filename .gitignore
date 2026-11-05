@@ -1,0 +1,13 @@
+node_modules
+dist
+.vite
+.DS_Store
+*.log
+.env
+.env.local
+tsconfig.tsbuildinfo
+# Runtime data: keys, tunnel token, saved rooms, stats. Never commit it.
+data/
+
+# Your local pm2 config (copy of ecosystem.config.example.cjs)
+ecosystem.config.cjs

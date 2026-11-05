@@ -1,0 +1,250 @@
+{
+  "hotels": {
+    "boomerang": {
+      "buildings": [
+        {
+          "x": 9.5,
+          "y": 4.5,
+          "w": 233.0,
+          "img": "/sprites/board/building_boomerang.webp"
+        }
+      ],
+      "facilities": {
+        "x": 15.0,
+        "y": 19.5,
+        "w": 411.0,
+        "img": "/sprites/board/parterre_boomerang.webp"
+      }
+    },
+    "fujiyama": {
+      "buildings": [
+        {
+          "x": 305.5,
+          "y": 248.5,
+          "w": 97.0,
+          "img": "/sprites/board/building_1_fujiyama.webp"
+        },
+        {
+          "x": 245.5,
+          "y": 322.5,
+          "w": 97.0,
+          "img": "/sprites/board/building_2_fujiyama.webp"
+        },
+        {
+          "x": 392.5,
+          "y": 266.5,
+          "w": 97.0,
+          "img": "/sprites/board/building_3_fujiyama.webp"
+        }
+      ],
+      "facilities": {
+        "x": 124.5,
+        "y": 269.0,
+        "w": 366.0,
+        "img": "/sprites/board/parterre_fujiyama.webp"
+      }
+    },
+    "president": {
+      "buildings": [
+        {
+          "x": 924.5,
+          "y": -58.0,
+          "w": 152.0,
+          "img": "/sprites/board/building_1_president.webp"
+        },
+        {
+          "x": 1042.5,
+          "y": -58.5,
+          "w": 152.0,
+          "img": "/sprites/board/building_2_president.webp"
+        },
+        {
+          "x": 1157.0,
+          "y": -54.5,
+          "w": 152.0,
+          "img": "/sprites/board/building_3_president.webp"
+        },
+        {
+          "x": 1169.0,
+          "y": 69.5,
+          "w": 152.0,
+          "img": "/sprites/board/building_4_president.webp"
+        }
+      ],
+      "facilities": {
+        "x": 758.0,
+        "y": -0.5,
+        "w": 474.0,
+        "img": "/sprites/board/parterre_president.webp"
+      }
+    },
+    "royal": {
+      "buildings": [
+        {
+          "x": 923.0,
+          "y": 417.0,
+          "w": 70
+        },
+        {
+          "x": 900.0,
+          "y": 520.0,
+          "w": 70
+        },
+        {
+          "x": 925.0,
+          "y": 630.0,
+          "w": 70
+        },
+        {
+          "x": 870.0,
+          "y": 633.0,
+          "w": 70
+        }
+      ],
+      "facilities": {
+        "x": 869.0,
+        "y": 400.5,
+        "w": 244.5,
+        "img": "/sprites/board/parterre_royal.webp"
+      }
+    },
+    "etoile": {
+      "buildings": [
+        {
+          "x": 676.0,
+          "y": 460.0,
+          "w": 153.0,
+          "img": "/sprites/board/building_etoile_1.webp"
+        },
+        {
+          "x": 560.0,
+          "y": 464.0,
+          "w": 114.0,
+          "img": "/sprites/board/building_etoile_2.webp"
+        },
+        {
+          "x": 748.0,
+          "y": 617.5,
+          "w": 88.5,
+          "img": "/sprites/board/building_etoile_3.webp"
+        },
+        {
+          "x": 514.5,
+          "y": 564.0,
+          "w": 88.0,
+          "img": "/sprites/board/building_etoile_4.webp"
+        },
+        {
+          "x": 643.5,
+          "y": 702.5,
+          "w": 112.0,
+          "img": "/sprites/board/building_etoile_5.webp"
+        }
+      ],
+      "facilities": {
+        "x": 365.0,
+        "y": 546.5,
+        "w": 407.0,
+        "img": "/sprites/board/parterre_etoile.webp"
+      }
+    },
+    "safari": {
+      "buildings": [
+        {
+          "x": 2.0,
+          "y": 890.5,
+          "w": 113.0,
+          "img": "/sprites/board/building_safari_1.webp"
+        },
+        {
+          "x": 2.0,
+          "y": 1030.2,
+          "w": 113.0,
+          "img": "/sprites/board/building_safari_2.webp"
+        },
+        {
+          "x": 92.5,
+          "y": 1174.5,
+          "w": 75
+        }
+      ],
+      "facilities": {
+        "x": 81.0,
+        "y": 903.5,
+        "w": 305.0,
+        "img": "/sprites/board/parterre_safari.webp"
+      }
+    },
+    "tajmahal": {
+      "buildings": [
+        {
+          "x": 728.5,
+          "y": 1097.0,
+          "w": 149.5,
+          "img": "/sprites/board/building_tajmahal_1.webp",
+          "z": 2
+        },
+        {
+          "x": 756.5,
+          "y": 1033.2,
+          "w": 133.0,
+          "img": "/sprites/board/building_tajmahal_2.webp",
+          "z": 1
+        },
+        {
+          "x": 650.0,
+          "y": 1122.0,
+          "w": 132.0,
+          "img": "/sprites/board/building_tajmahal_3.webp",
+          "z": 3
+        }
+      ],
+      "facilities": {
+        "x": 440.0,
+        "y": 944.0,
+        "w": 460.0,
+        "img": "/sprites/board/parterre_tajmahal.webp"
+      }
+    },
+    "waikiki": {
+      "buildings": [
+        {
+          "x": 905.6,
+          "y": 1026.4,
+          "w": 81.8,
+          "img": "/sprites/board/building_1_waikiki.webp"
+        },
+        {
+          "x": 1112.2,
+          "y": 964.9,
+          "w": 145.0,
+          "img": "/sprites/board/building_waikiki_ala.webp"
+        },
+        {
+          "x": 1096.9,
+          "y": 1042.6,
+          "w": 138.8,
+          "img": "/sprites/board/building_waikiki_ala.webp"
+        },
+        {
+          "x": 1067.9,
+          "y": 1126.4,
+          "w": 156.2,
+          "img": "/sprites/board/building_waikiki_ala.webp"
+        },
+        {
+          "x": 991.3,
+          "y": 1189.9,
+          "w": 153.9,
+          "img": "/sprites/board/building_waikiki_ala.webp"
+        }
+      ],
+      "facilities": {
+        "x": 908.5,
+        "y": 822.5,
+        "w": 324.5,
+        "img": "/sprites/board/parterre_waikiki.webp"
+      }
+    }
+  }
+}

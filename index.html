@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel · free online board game</title>
+    <meta name="description" content="Build hotels, attract guests and bankrupt your rivals. A free online remake of the classic hotel-building board game — play in your browser with 2–4 people or against the AI. No install, no sign-up." />
+    <link rel="canonical" href="https://hotel-boardgame.net/" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1b1032" />
+    <!-- Prueba de origen de Chrome «HTML-in-Canvas» (hasta el 2-3-2027), para «Pantalla: CRT». -->
+    <meta http-equiv="origin-trial" content="AhDljJI74filXk/iGQPtNzICT1wf0KeRWKfKPAYqxeDpPt5sOvtO2APv+az2WVBeCKZYOi8QpBPquzG33yyZzwgAAABseyJvcmlnaW4iOiJodHRwczovL2hvdGVsLWJvYXJkZ2FtZS5uZXQ6NDQzIiwiZmVhdHVyZSI6IkhUTUxJbkNhbnZhcyIsImV4cGlyeSI6MTgwMzk0NTYwMCwiaXNTdWJkb21haW4iOnRydWV9" />
+
+    <!-- Previsualización al compartir el enlace (Reddit, WhatsApp, Discord…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hotel" />
+    <meta property="og:title" content="Hotel · free online board game" />
+    <meta property="og:description" content="Build hotels, attract guests… and bankrupt your rivals. Free, in your browser, 2–4 players or vs the AI." />
+    <meta property="og:url" content="https://hotel-boardgame.net/" />
+    <meta property="og:image" content="https://hotel-boardgame.net/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hotel — a board game of building hotels" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hotel · free online board game" />
+    <meta name="twitter:description" content="Build hotels, attract guests… and bankrupt your rivals. Free, in your browser, 2–4 players or vs the AI." />
+    <meta name="twitter:image" content="https://hotel-boardgame.net/og-cover.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Hotel",
+        "url": "https://hotel-boardgame.net/",
+        "description": "A free online remake of the classic hotel-building board game. Play in your browser with 2–4 people or against the AI.",
+        "image": "https://hotel-boardgame.net/og-cover.png",
+        "genre": "Board game",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web browser",
+        "playMode": ["SinglePlayer", "MultiPlayer"],
+        "inLanguage": ["en", "es", "fr", "de", "it", "pt"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
+    <!-- Las fuentes, desde este servidor (src/fonts.css): ningún tercero ve a quien entra. -->
+    <link rel="preload" href="/fonts/bungee-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <!-- #overlays: sellos, menús y ventanas que van por encima del juego (createPortal). Los dos,
+         dentro de #app: con «Pantalla: CRT», #app entero se mete en el lienzo del shader. -->
+    <div id="app"><div id="root"></div><div id="overlays"></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

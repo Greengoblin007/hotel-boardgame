@@ -1,0 +1,35 @@
+# From the repository root:
+#   docker compose -f docker/compose.yaml up -d --build   → start (restarts by itself after a reboot)
+#   docker compose -f docker/compose.yaml logs -f         → logs
+#   docker compose -f docker/compose.yaml down            → stop (saved rooms stay in the volume)
+services:
+  hotel:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: hotel-boardgame:latest
+    container_name: hotel
+    restart: unless-stopped
+    ports:
+      # Only reachable from this machine; put a tunnel or reverse proxy in front.
+      # Use "3000:3000" instead to open it to your local network.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - hotel-data:/app/data
+    environment:
+      # "1" only if a proxy (nginx, Caddy…) sits in front and the port is NOT open to the
+      # internet: then rate limits use each player's real IP.
+      HOTEL_TRUST_PROXY: "0"
+      # Optional Cloudflare TURN keys so voice chat also connects behind strict networks.
+      # Empty = public STUN only (fine in most cases). Better: put them in a .env file next
+      # to this compose.yaml (HOTEL_TURN_KEY_ID=… / HOTEL_TURN_API_TOKEN=…), never in git.
+      HOTEL_TURN_KEY_ID: "${HOTEL_TURN_KEY_ID:-}"
+      HOTEL_TURN_API_TOKEN: "${HOTEL_TURN_API_TOKEN:-}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 100
+
+volumes:
+  hotel-data:
