@@ -9,38 +9,76 @@
   --accent: #c0628a;
   --accent-ink: #fff;
   --warn: #c0392b;
+
+  /* --- Sistema de diseño: movimiento, formas, sombras y foco ---------------------------
+     Curvas fuertes (las de CSS se quedan cortas): ease-out para lo que entra o responde,
+     ease-in-out para lo que se mueve en pantalla. Nunca ease-in en la interfaz. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 120ms;   /* pulsar un botón */
+  --dur-fast: 160ms;    /* pasar por encima, colores */
+  --dur-pop: 180ms;     /* menús pequeños */
+  --dur-modal: 260ms;   /* ventanas */
+  /* Radios: uno por tipo de cosa (controles, botones grandes, paneles, tarjetas de portada). */
+  --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 22px; --r-pill: 999px;
+  /* Sombras en capas (una corta y nítida + una larga y suave), con un toque cálido. */
+  --sh-1: 0 1px 2px #2a14200f, 0 2px 6px -2px #2a142014;
+  --sh-2: 0 1px 2px #2a142012, 0 10px 24px -10px #2a142040;
+  --sh-3: 0 2px 6px #12081f26, 0 28px 60px -20px #12081fb3;
+  /* Foco: anillo de 2 px en el color de acción, sin animar (se ve al instante). */
+  --focus: #d94f88;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+
   font-family: 'Nunito', system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); }
-h1, h2, h3 { margin: 0 0 8px; }
+h1, h2, h3 { margin: 0 0 8px; text-wrap: balance; }
+p { text-wrap: pretty; }
 button, input, select { font: inherit; }
 
 button {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   padding: 6px 10px;
   cursor: pointer;
   color: var(--ink);
+  /* Solo lo que cambia, nunca «all». Pulsar responde rápido; el color, con calma. */
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease, opacity var(--dur-fast) ease, transform var(--dur-press) var(--ease-out);
 }
-button:hover:not(:disabled) { border-color: var(--accent); }
+/* El borde solo cambia con ratón (en táctil, el «hover» se queda pegado tras tocar). */
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled) { border-color: var(--accent); }
+}
+/* Todo lo que se pulsa se hunde un poco: la interfaz «oye» el clic. (:where para que cualquier
+   regla más concreta, p. ej. las reacciones, mande.) */
+:where(button:not(:disabled)):active { transform: scale(0.97); }
 button:disabled { opacity: 0.45; cursor: default; }
-/* Botones de acción: grandes, con degradado y relieve (se hunden al pulsar). */
+/* Botones de acción: cara de color con canto (como una ficha de juego de mesa). Al pasar el
+   ratón suben un píxel; al pulsar se hunden sobre su canto. */
 button.big {
-  --top: #ee5f9f; --bottom: #f39a5b; --edge: #b8417a;
-  width: 100%; border: none; border-radius: 12px; padding: 12px 16px;
-  font-size: 16px; font-weight: 800; letter-spacing: 0.2px; color: #fff; text-shadow: 0 1px 2px #0004;
+  --top: #f0679c; --bottom: #dc4c85; --edge: #a52e63;
+  width: 100%; border: none; border-radius: var(--r-md); padding: 12px 16px;
+  font-size: 16px; font-weight: 800; letter-spacing: 0.01em; color: #fff; text-shadow: 0 1px 0 #00000030;
   background: linear-gradient(180deg, var(--top), var(--bottom));
-  box-shadow: inset 0 1px 0 #fff6, inset 0 -1px 0 #0001, 0 6px 14px -6px var(--edge);
-  transition: transform 0.08s, box-shadow 0.12s, filter 0.2s;
+  box-shadow: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #00000014, 0 3px 0 var(--edge), 0 8px 16px -8px var(--edge);
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-press) var(--ease-out), filter var(--dur-fast) ease;
 }
-button.big:hover:not(:disabled) { filter: brightness(1.06) saturate(1.05); transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff6, inset 0 -1px 0 #0001, 0 9px 18px -6px var(--edge); }
-button.big:active:not(:disabled) { transform: translateY(1px); filter: brightness(0.97); box-shadow: inset 0 1px 2px #0002, 0 2px 6px -3px var(--edge); }
-button.big.secondary { --top: #6c7fa8; --bottom: #8fa3c9; --edge: #4b5a7a; }
+@media (hover: hover) and (pointer: fine) {
+  button.big:hover:not(:disabled) { filter: brightness(1.05) saturate(1.04); transform: translateY(-1px); box-shadow: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #00000014, 0 4px 0 var(--edge), 0 12px 20px -8px var(--edge); }
+}
+button.big:active:not(:disabled) { transform: translateY(2px) scale(0.985); filter: brightness(0.97); box-shadow: inset 0 1px 2px #0002, 0 1px 0 var(--edge), 0 3px 6px -4px var(--edge); }
+button.big.secondary { --top: #8193bb; --bottom: #63769f; --edge: #3f4d70; }
 /* Todos los botones principales miden lo mismo: alto fijo, una sola línea. */
 button.big {
   height: 46px; padding: 0 14px; font-size: 15.5px;
@@ -73,10 +111,13 @@ button.cta {
   padding: 12px 10px; border: 2px solid var(--c); border-radius: 16px; color: var(--ink); font-weight: 800; text-align: center;
   background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--c) 22%, white));
   box-shadow: inset 0 1px 0 #fff, 0 5px 10px -6px color-mix(in srgb, var(--c) 70%, black);
-  transition: transform 0.08s, box-shadow 0.12s, filter 0.2s;
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease, filter var(--dur-fast) ease;
 }
-button.cta:hover:not(:disabled) { --c: var(--pc, #c0628a); border-color: var(--c); transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff, 0 8px 14px -6px color-mix(in srgb, var(--c) 70%, black); }
-button.cta:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 2px #0002, 0 2px 4px -2px color-mix(in srgb, var(--c) 70%, black); }
+@media (hover: hover) and (pointer: fine) {
+  button.cta:hover:not(:disabled) { --c: var(--pc, #c0628a); border-color: var(--c); transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 10px 18px -8px color-mix(in srgb, var(--c) 70%, black); }
+}
+button.cta:focus-visible { --c: var(--pc, #c0628a); }
+button.cta:active:not(:disabled) { transform: translateY(1px) scale(0.98); box-shadow: inset 0 1px 2px #0002, 0 2px 4px -2px color-mix(in srgb, var(--c) 70%, black); }
 button.cta img { height: 34px; max-width: 88%; object-fit: contain; background: #fffe; border-radius: 9px; padding: 4px 8px; flex: none; box-shadow: 0 1px 3px #0002; }
 button.cta .cta-text { font-size: 13px; line-height: 1.1; opacity: 0.95; }
 button.cta .cta-price { font-size: 22px; line-height: 1; white-space: nowrap; }
@@ -100,7 +141,11 @@ button.cta .cta-body { display: flex; flex-direction: column; align-items: cente
 .choices:has(> button.cta) { justify-content: center; gap: 8px; }
 .turn-box .choices > button.cta { flex: 0 1 calc(50% - 4px); max-width: 230px; padding: 12px 10px; font-size: inherit; }
 button.selected { background: #fbe3ee; border-color: var(--accent); }
-input, select { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #fff; }
+input, select, textarea { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 6px 8px; background: #fff; color: var(--ink);
+  transition: border-color 140ms ease, box-shadow 140ms ease; }
+/* Casillas: al escribir, borde del color de acción y un halo suave de 3 px. */
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+input::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
 
 .panel { background: var(--panel-grad); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 .row { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
@@ -187,10 +232,14 @@ html, body { height: 100%; overflow: hidden; }
   --c: #c4bab0;
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px;
   border: 2px solid var(--c); background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--c) 22%, white));
-  box-shadow: inset 0 1px 0 #fff, 0 5px 10px -6px color-mix(in srgb, var(--c) 70%, black); transition: transform 0.08s, box-shadow 0.12s;
+  box-shadow: inset 0 1px 0 #fff, 0 5px 10px -6px color-mix(in srgb, var(--c) 70%, black);
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease, background var(--dur-fast) ease;
 }
-.hotel-btn:hover:not(:disabled) { --c: var(--pc, #c0628a); border-color: var(--c); transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff, 0 8px 14px -6px color-mix(in srgb, var(--c) 70%, black); }
-.hotel-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 2px #0002, 0 2px 4px -2px color-mix(in srgb, var(--c) 70%, black); }
+@media (hover: hover) and (pointer: fine) {
+  .hotel-btn:hover:not(:disabled) { --c: var(--pc, #c0628a); border-color: var(--c); transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 10px 18px -8px color-mix(in srgb, var(--c) 70%, black); }
+}
+.hotel-btn:focus-visible { --c: var(--pc, #c0628a); border-color: var(--c); }
+.hotel-btn:active:not(:disabled) { transform: translateY(1px) scale(0.98); box-shadow: inset 0 1px 2px #0002, 0 2px 4px -2px color-mix(in srgb, var(--c) 70%, black); }
 .hotel-btn.selected { --c: var(--pc, #c0628a); border-color: var(--c); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, white), color-mix(in srgb, var(--c) 55%, white)); }
 .hotel-btn { justify-content: center; gap: 5px; padding: 8px 6px; border-radius: 14px; min-height: 0; }
 .hotel-btn img { height: 44%; min-height: 14px; max-height: 54px; max-width: 88%; object-fit: contain; }
@@ -580,8 +629,9 @@ span.voice-btn { opacity: 0.6; }
 .friend-label { position: absolute; bottom: 100%; left: 0; right: 0; margin-bottom: 4px; text-align: center; font: 400 11px/1 'Bungee', sans-serif;
   letter-spacing: 0.18em; text-transform: uppercase; color: #ffcf33; text-shadow: 0 1px 0 #a83800, 0 2px 6px #0008; white-space: nowrap; }
 @media (max-width: 900px) { .friend-label { position: static; display: block; margin: 0 0 5px; } }
-.friend-banner { flex: none; display: block; line-height: 0; border-radius: 3px; opacity: 0.9; transition: opacity 0.15s, transform 0.15s; }
-.friend-banner:hover, .friend-banner:focus-visible { opacity: 1; transform: translateY(-1px); }
+.friend-banner { flex: none; display: block; line-height: 0; border-radius: 3px; opacity: 0.9; transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out); }
+.friend-banner:focus-visible { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .friend-banner:hover { opacity: 1; transform: translateY(-2px); } }
 .friend-banner img { display: block; max-width: 100%; height: auto; }
 /* El texto, centrado en la página: a la izquierda, un hueco invisible del ancho del banner que
    lo equilibra. Donde no caben los dos, el banner pasa encima del texto (centrado). */
@@ -704,8 +754,9 @@ span.voice-btn { opacity: 0.6; }
 /* Subasta en el centro del tablero */
 .board-col { position: relative; }
 .auction-stage { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 6%; background: radial-gradient(circle, #0000 30%, #0006); border-radius: 12px; animation: fade-in 0.3s ease-out; }
-.auction-card { width: min(100%, 440px); background: var(--panel-grad); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 0 0 4px var(--c), 0 20px 50px #0007; animation: auction-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1); }
-@keyframes auction-in { from { transform: scale(0.7) translateY(20px); opacity: 0; } }
+.auction-card { width: min(100%, 440px); background: var(--panel-grad); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 0 0 4px var(--c), 0 20px 50px #0007; animation: auction-in 360ms var(--ease-out); }
+/* (Nunca desde muy pequeño: nada aparece de la nada. Un poco más grande que 0,9 y opaco del todo enseguida.) */
+@keyframes auction-in { from { transform: scale(0.92) translateY(12px); opacity: 0; } }
 .auction-head { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .auction-gavel { font-size: 22px; display: inline-block; transform-origin: 80% 80%; animation: gavel-tap 2.4s infinite; }
 @keyframes gavel-tap { 0%, 80%, 100% { transform: rotate(0); } 86% { transform: rotate(-35deg); } 92% { transform: rotate(8deg); } }
@@ -794,7 +845,9 @@ button.bot-toggle.on { background: #e9e2ff; border-color: #8a6cf0; }
 .history-clear { align-self: flex-end; font-size: 12px; }
 
 /* Consejos de la primera partida */
-.tip { position: absolute; top: 2%; left: 0; right: 0; margin: 0 auto; z-index: 35; width: min(92%, 460px); box-sizing: border-box; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: start; background: linear-gradient(160deg, #fffef5 0%, #fff4c9 100%); border: 2px solid #f3c417; border-radius: 14px; padding: 10px 14px; box-shadow: 0 10px 30px #0005; animation: auction-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1); color: var(--ink); }
+.tip { position: absolute; top: 2%; left: 0; right: 0; margin: 0 auto; z-index: 35; width: min(92%, 460px); box-sizing: border-box; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: start; background: linear-gradient(160deg, #fffef5 0%, #fff4c9 100%); border: 2px solid #f3c417; border-radius: 14px; padding: 10px 14px; box-shadow: 0 10px 30px #0005; animation: tip-in 300ms var(--ease-out); transform-origin: 50% 0; color: var(--ink); }
+/* El consejo baja desde arriba, de donde sale (no crece desde el centro). */
+@keyframes tip-in { from { opacity: 0; transform: translateY(-8px) scale(0.97); } }
 .tip-icon { font-size: 26px; line-height: 1; }
 .tip p { margin: 0; font-size: 14.5px; line-height: 1.35; font-weight: 600; }
 .tip-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: flex-end; }
@@ -1060,10 +1113,10 @@ button.big.must { animation: heartbeat 1.5s ease-in-out infinite; }
 .primary:has(> button.big.must) { padding: 4px 9px 7px; }
 button.big.must:hover:not(:disabled), button.big.must:active:not(:disabled) { animation-play-state: paused; }
 @keyframes heartbeat {
-  0%, 30%, 100% { scale: 1; box-shadow: inset 0 1px 0 #fff6, inset 0 -1px 0 #0001, 0 6px 14px -6px var(--edge), 0 0 0 0 color-mix(in srgb, var(--bottom) 55%, transparent); }
-  10% { scale: 1.035; box-shadow: inset 0 1px 0 #fff6, inset 0 -1px 0 #0001, 0 8px 16px -6px var(--edge), 0 0 0 3px color-mix(in srgb, var(--bottom) 45%, transparent); }
+  0%, 30%, 100% { scale: 1; box-shadow: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #00000014, 0 3px 0 var(--edge), 0 8px 16px -8px var(--edge), 0 0 0 0 color-mix(in srgb, var(--bottom) 55%, transparent); }
+  10% { scale: 1.035; box-shadow: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #00000014, 0 3px 0 var(--edge), 0 10px 18px -8px var(--edge), 0 0 0 3px color-mix(in srgb, var(--bottom) 45%, transparent); }
   20% { scale: 1.01; }
-  24% { scale: 1.025; box-shadow: inset 0 1px 0 #fff6, inset 0 -1px 0 #0001, 0 8px 16px -6px var(--edge), 0 0 0 6px color-mix(in srgb, var(--bottom) 0%, transparent); }
+  24% { scale: 1.025; box-shadow: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #00000014, 0 3px 0 var(--edge), 0 10px 18px -8px var(--edge), 0 0 0 6px color-mix(in srgb, var(--bottom) 0%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { button.big.must { animation: none; } }
 
@@ -1178,7 +1231,7 @@ button.big.must:hover:not(:disabled), button.big.must:active:not(:disabled) { an
 /* Arriba a la izquierda (el hueco libre de la portada; abajo tapaba «Historial»). En el móvil, bajo los iconos. */
 .room-notice { position: fixed; left: 16px; top: 12px; z-index: 50; display: flex; align-items: center; gap: 10px;
   max-width: calc(100vw - 32px); padding: 10px 10px 10px 14px; border-radius: 14px; background: #2a1748f2; color: #f4ecff; border: 1px solid #ffcf3366;
-  box-shadow: 0 14px 34px -10px #000c; font-size: 14px; animation: notice-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  box-shadow: 0 14px 34px -10px #000c; font-size: 14px; animation: notice-in 300ms var(--ease-out) both; }
 @keyframes notice-in { from { opacity: 0; transform: translateY(-16px); } }
 @media (max-width: 640px) { .room-notice { left: 12px; right: 12px; top: 54px; } .room-notice-text { flex: 1; } }
 .room-notice-bell { font-size: 20px; }
@@ -1509,7 +1562,7 @@ button.log-strip-btn { flex: none; padding: 3px 10px; border-radius: 999px; font
 .log-dock.folded:not(.open) > .log-dock-body { display: none; }
 .log-dock.folded.open > .log-dock-body {
   position: fixed; z-index: 40;
-  border-radius: 12px; box-shadow: 0 -6px 24px #0003; animation: dock-up 0.18s ease-out;
+  border-radius: 12px; box-shadow: 0 -6px 24px #0003; animation: dock-up 220ms var(--ease-drawer);
 }
 .log-dock.folded.open > .log-dock-body > .log { background: #fffdf8; }
 @keyframes dock-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -2042,3 +2095,77 @@ html.crt .wave { display: none; }
   .landing:has(.quick-start) .hero-title { font-size: clamp(60px, min(17vw, 14vh), 230px); }
 }
 
+
+/* ==== Sistema de diseño (diciembre de 2026) =================================================
+   Una sola familia para toda la web: mismos radios, sombras, foco y movimiento (ver los tokens
+   de :root). Lo de aquí unifica piezas que se habían ido estilando cada una por su lado. */
+
+::selection { background: #f9cfe0; color: var(--ink); }
+
+/* Foco con teclado: el mismo anillo en todo (2 px, separado 2 px), al instante, sin animar. */
+:where(button, a[href], summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+}
+
+/* Cifras que cambian (dinero, pujas, contadores): de ancho fijo, para que no bailen. */
+.cta-price, .auction-bid, button.quick-bid, .money-fly span, .pile .count, .reach-n, .reach-cost,
+.history-table td, .hl b, .order-roll b, .bidder, .auction-row input, .auction-box input, .room-code { font-variant-numeric: tabular-nums; }
+
+/* Ventanas: el fondo se oscurece (en el morado de la portada) y la ventana sube un poco al
+   aparecer, desde el centro (no viene de ningún botón concreto). */
+.modal { background: #12081f8f; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: modal-fade 200ms ease-out; }
+.modal > .modal-box { border-radius: var(--r-lg); border: 1px solid #fff; box-shadow: var(--sh-3); animation: modal-in var(--dur-modal) var(--ease-out); }
+@keyframes modal-fade { from { opacity: 0; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+
+/* Menús pequeños (colores, ajustes): salen de su botón, rápido. */
+.color-menu { transform-origin: 18px 0; box-shadow: var(--sh-2); animation: pop-in var(--dur-pop) var(--ease-out); }
+.settings-menu { transform-origin: 100% 0; border-radius: var(--r-md); box-shadow: var(--sh-2); animation: pop-in var(--dur-pop) var(--ease-out); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px) scale(0.96); } }
+
+/* Botones de opción elegidos (modo de juego, jugadores de la sala): el mismo color que los principales. */
+.mode-row button.on, .max-players button.selected { background: linear-gradient(180deg, #f0679c, #dc4c85); color: #fff; border-color: #c64478; box-shadow: 0 2px 0 #a52e63; }
+
+/* --- Portada y pantallas online --------------------------------------------------------- */
+.landing .menu-cards { gap: 20px; }
+.landing-card { border-radius: var(--r-xl); padding: 18px 20px 20px; border: 1px solid #ffffffd9; }
+.landing .landing-card { box-shadow: inset 0 1px 0 #fff, var(--sh-3); }
+.menu-cards section.landing-card { gap: 10px; }
+.landing-card h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 2px; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+.lobby-head h2 { margin: 0; }
+/* El icono de cada tarjeta, en su ficha (como un azulejo), en lugar de un emoji. */
+.card-icon { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #b23a6e;
+  background: linear-gradient(180deg, #fde6ef, #f8d0e1); box-shadow: inset 0 0 0 1px #f2b9d1, 0 1px 2px #a52e6322; }
+.landing-card p { font-size: 14px; line-height: 1.5; }
+.landing-card .row { gap: 8px; }
+.landing-card .row input { height: 40px; padding: 0 12px; font-weight: 700; }
+.landing-card button.bot-toggle { height: 40px; width: 42px; }
+/* «Jugar ya contra la IA»: el botón principal de la portada, algo más grande que los demás. */
+button.big.quick-play { height: 52px; border-radius: 14px; padding-inline: 30px; gap: 8px; font-size: 18px; }
+/* «+ Añadir jugador / IA»: huecos por rellenar, con borde de puntos; al pasar, se rellenan. */
+.add-row button { background: #ffffff8c; border: 1.5px dashed color-mix(in srgb, var(--muted) 45%, transparent); font-weight: 700; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .add-row button:hover:not(:disabled) { background: #fff; border-style: solid; border-color: var(--accent); color: #a52e63; }
+}
+/* Botones sueltos sobre el fondo oscuro (historial, salir de la sala, menú): de cristal. */
+.landing-more button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: var(--r-pill);
+  font-weight: 800; color: #f4ecff; background: #ffffff17; border: 1px solid #ffffff38; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@media (hover: hover) and (pointer: fine) {
+  .landing-more button:hover:not(:disabled) { background: #ffffff2b; border-color: #ffffff66; }
+}
+.first-time { border-radius: var(--r-md); }
+/* Pantallas bajas: lo mismo, más compacto (la portada sigue cabiendo sin scroll a 1280×720). */
+@media (max-height: 780px) {
+  .landing-card { padding: 12px 16px 14px; }
+  .menu-cards section.landing-card { gap: 6px; }
+  .landing-card h2 { font-size: 19px; }
+  .card-icon { width: 30px; height: 30px; border-radius: 9px; }
+  .card-icon .icon { width: 17px; height: 17px; }
+  button.big.quick-play { height: 48px; }
+}
+
+/* --- Partida ------------------------------------------------------------------------------- */
+/* Los paneles de la columna, con la misma sombra suave (antes unos tenían y otros no). */
+.side-head, .turn-box { box-shadow: var(--sh-1); }
+/* Botones secundarios sueltos de las tarjetas (continuar la partida, volver a la sala…): una píldora clara. */
+.landing-card > button:not(.big) { min-height: 36px; padding: 6px 18px; border-radius: var(--r-pill); font-weight: 700; background: #fff; box-shadow: var(--sh-1); }

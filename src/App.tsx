@@ -171,13 +171,13 @@ function Menu({ onLocal, onContinue, onOnline, onQuickOnline, onRejoin }: {
   return (
     <LandingShell sub={tr('Construye hoteles, atrae huéspedes… y arruina a tus rivales.', 'Build hotels, attract guests… and bankrupt your rivals.')}>
       <div className="quick-start">
-        <button className="big quick-play" onClick={quickPlay}>▶ {tr('Jugar ya contra la IA', 'Play now against the AI')}</button>
+        <button className="big quick-play" onClick={quickPlay}><Icon name="play" size={16} /> {tr('Jugar ya contra la IA', 'Play now against the AI')}</button>
         <FirstTime />
       </div>
       <WebNow />
       <div className="menu-cards">
         <section className="panel landing-card">
-          <h2>🎲 {tr('Partida local', 'Local game')}</h2>
+          <h2><span className="card-icon"><Icon name="dice" size={20} /></span>{tr('Partida local', 'Local game')}</h2>
           <p>{tr('Todos en la misma pantalla, por turnos. Pulsa 🤖 para que un jugador lo lleve la IA.', 'Everyone on the same screen, taking turns. Press 🤖 to let the AI play a seat.')}</p>
           <LocalNow />
           {names.map((n, i) => (
@@ -224,13 +224,13 @@ function Menu({ onLocal, onContinue, onOnline, onQuickOnline, onRejoin }: {
           {saved && saved.phase.t !== 'over' && <button onClick={onContinue}>{tr('Continuar la partida guardada', 'Continue saved game')}</button>}
         </section>
         <section className="panel landing-card">
-          <h2>🌐 {tr('Partida online', 'Online game')}</h2>
+          <h2><span className="card-icon"><Icon name="globe" size={20} /></span>{tr('Partida online', 'Online game')}</h2>
           <p>{tr('Cada jugador desde su navegador: crea una sala, comparte el código y juega con amigos (si falta gente, la IA completa la mesa), con chat de texto y de voz.', 'Each player in their own browser: create a room, share the code and play with friends (the AI fills empty seats), with text and voice chat.')}</p>
           <OpenRooms onPick={onOnline} notify />
           <div className="online-actions">
             {/* Con el nombre de la última sala o, si no, el de la partida local (si no es el de por defecto). */}
             <button className="big" onClick={() => onQuickOnline(lastOnlineName() || (!bots[0] && defNumber(names[0].trim()) === null && !clashesWithBot(names[0]) ? names[0].trim() : ''))}>
-              ⚡ {tr('Jugar online ya', 'Play online now')}
+              <Icon name="bolt" size={17} /> {tr('Jugar online ya', 'Play online now')}
             </button>
             <button className="big secondary" onClick={() => onOnline()}>{tr('Entrar', 'Enter')}</button>
           </div>
@@ -240,7 +240,7 @@ function Menu({ onLocal, onContinue, onOnline, onQuickOnline, onRejoin }: {
         </section>
       </div>
       <div className="landing-more">
-        <button onClick={() => setHistory(true)}>📊 {tr('Historial y estadísticas', 'History and stats')}</button>
+        <button onClick={() => setHistory(true)}><Icon name="chart" size={17} /> {tr('Historial y estadísticas', 'History and stats')}</button>
       </div>
       {history && <HistoryModal onClose={() => setHistory(false)} />}
     </LandingShell>
@@ -466,7 +466,7 @@ function OnlineGame({ online, onExit, invited, picked = false, quick = null }: {
         <div className="lobby-layout">
         <section className="panel landing-card lobby-card">
           <div className="lobby-head">
-            <h2>👥 {tr('Jugadores', 'Players')} <small>{online.lobby.players.length}/{online.lobby.max}</small></h2>
+            <h2><span className="card-icon"><Icon name="users" size={20} /></span>{tr('Jugadores', 'Players')} <small>{online.lobby.players.length}/{online.lobby.max}</small></h2>
             <InviteButton room={online.lobby.room} />
           </div>
           {online.lobby.players.map((p, i) => (
@@ -520,7 +520,7 @@ function OnlineGame({ online, onExit, invited, picked = false, quick = null }: {
           {online.error && <div className="error">{L(online.error)}</div>}
         </section>
         <section className="panel landing-card lobby-chat-card">
-          <div className="lobby-head"><h2>💬 {tr('Chat', 'Chat')}</h2></div>
+          <div className="lobby-head"><h2><span className="card-icon"><Icon name="chat" size={20} /></span>{tr('Chat', 'Chat')}</h2></div>
           <div className="row voice-row">{tr('Chat de voz', 'Voice chat')}: <VoiceButton voice={voice} /></div>
           <div className="lobby-chat">
             <ChatPanel
@@ -531,7 +531,7 @@ function OnlineGame({ online, onExit, invited, picked = false, quick = null }: {
           </div>
         </section>
         </div>
-        <div className="landing-more"><button onClick={onExit}>← {tr('Salir de la sala', 'Leave the room')}</button></div>
+        <div className="landing-more"><button onClick={onExit}><Icon name="back" size={17} /> {tr('Salir de la sala', 'Leave the room')}</button></div>
       </LandingShell>
     );
   }
@@ -554,7 +554,7 @@ function OnlineGame({ online, onExit, invited, picked = false, quick = null }: {
           </>
         )}
         <div className="landing-more">
-          <button onClick={onExit}>← {tr('Menú', 'Menu')}</button>
+          <button onClick={onExit}><Icon name="back" size={17} /> {tr('Menú', 'Menu')}</button>
           <button onClick={() => { setSearching(false); setFast(false); }}>🔑 {tr('Elegir sala o crear una', 'Pick or create a room')}</button>
         </div>
       </LandingShell>
@@ -572,13 +572,13 @@ function OnlineGame({ online, onExit, invited, picked = false, quick = null }: {
       {clashesWithBot(name) && <p className="name-warn landing-note">⚠ {tr('Ese nombre es de una IA: elige otro', "That's an AI's name: choose another")}</p>}
       <div className="menu-cards">
         <section className="panel landing-card">
-          <h2>✨ {tr('Crear sala', 'Create a room')}</h2>
+          <h2><span className="card-icon"><Icon name="sparkle" size={20} /></span>{tr('Crear sala', 'Create a room')}</h2>
           <p>{tr('Serás el anfitrión: invita a tus amigos con el código o el QR y añade IA si faltan jugadores.', "You'll be the host: invite your friends with the code or the QR and add AI players if you're short.")}</p>
           <MaxPlayersPicker value={max} onChange={setMax} />
           <button className="big" disabled={!name.trim() || clashesWithBot(name)} onClick={() => online.create(name, max)}>{tr('Crear sala', 'Create room')}</button>
         </section>
         <section className="panel landing-card">
-          <h2>🔑 {tr('Unirse a una sala', 'Join a room')}</h2>
+          <h2><span className="card-icon"><Icon name="key" size={20} /></span>{tr('Unirse a una sala', 'Join a room')}</h2>
           <p>{tr('Escribe el código de 4 letras que te han pasado.', 'Type the 4-letter code you were given.')}</p>
           <input className="room-code-input" value={room} maxLength={4} placeholder="ABCD" aria-label={tr('Código de sala', 'Room code')} onChange={(e) => setRoom(e.target.value.toUpperCase())} />
           <OpenRooms onPick={setRoom} selected={room} />
@@ -586,7 +586,7 @@ function OnlineGame({ online, onExit, invited, picked = false, quick = null }: {
         </section>
       </div>
       {online.error && <div className="error landing-error">{L(online.error)}</div>}
-      <div className="landing-more"><button onClick={onExit}>← {tr('Menú', 'Menu')}</button></div>
+      <div className="landing-more"><button onClick={onExit}><Icon name="back" size={17} /> {tr('Menú', 'Menu')}</button></div>
     </LandingShell>
   );
 }
